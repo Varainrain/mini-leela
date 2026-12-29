@@ -1,5 +1,7 @@
 import chess.pgn
 import time
+import numpy as np
+
 # with open ("game.pgn", "r") as pgn_file:
 #     game = chess.pgn.read_game(pgn_file)
 
@@ -62,16 +64,34 @@ def make_examples (game):
 
 all_examples = []
 start = time.perf_counter()
-with open ("carlsen_games.pgn") as pgn_file:
-    for carlsen_game in range (10000):
-        if carlsen_game % 1000 == 999:
-            print (time.perf_counter() - start)
+seen = set()
+for file in ["games_anand.pgn", "games_carlsen.pgn", "games_fischer.pgn", "games_kasparov.pgn", "games_nakamura.pgn"]:
+    with open (file, encoding="utf-8", errors="replace") as pgn_file:
+        for person_game in range (10**10):
 
-        game = chess.pgn.read_game(pgn_file)
 
-        if game is None:
-            break # in case i run out
+            if person_game % 1000 == 999:
+                print (time.perf_counter() - start)
 
-        all_examples.extend(make_examples(game))
-print (time.perf_counter() - start)
+            game = chess.pgn.read_game(pgn_file)
+        
+            if game is None:
+                break # in case i run out
+            
+            key = str(game.mainline_moves())
+            if key in seen:
+                continue
+            seen.add(key)
+            
+            all_examples.extend(make_examples(game))
+    print (time.perf_counter() - start)
 print(len(all_examples))
+
+
+np.savez_compressed(
+    "examples.npz",
+    boards = np.array([e[0] for e in all_examples], dtype = np.int8),
+    moves = np.array([e[1] for e in all_examples], dtype = np.int16),
+    results = np.array([e[2] for e in all_examples], dtype = np.int8)
+)
+
