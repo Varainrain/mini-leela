@@ -46,9 +46,9 @@ class MiniLeela (nn.Module):
         winner = torch.tanh(self.value_head(summary)).squeeze(1)
         return move_scores, winner
 
-model = MiniLeela()
+# model = MiniLeela()
 # print(sum(p.numel() for p in model.parameters()), "parameters")
-scores, winner = model(torch.randint(0, 13, (32, 64)))
+# scores, winner = model(torch.randint(0, 13, (32, 64)))
 # print(scores.shape, winner.shape)
 # b, m, w = get_batch(train_boards, train_moves, train_results, 512) # 512 boards per step
 # print(device, b.shape, m.shape, w.shape)
