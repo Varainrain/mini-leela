@@ -2,7 +2,7 @@ import numpy as np
 import torch
 
 
-data = np.load("examples.npz")
+data = np.load("model_one/examples.npz")
 boards, moves, results = data["boards"], data["moves"], data["results"]
 
 game_id = (boards == boards[0]).all(axis=1).cumsum() -1
@@ -41,7 +41,7 @@ import torch.nn.functional as F
 torch.manual_seed(0)
 
 model = MiniLeela().to(device)
-model.load_state_dict(torch.load("model.pt", map_location=device))
+model.load_state_dict(torch.load("model_one/model.pt", map_location=device))
 opt = torch.optim.AdamW(model.parameters(), lr=1e-4) # nede to tune the lr
 
 import time
@@ -88,9 +88,9 @@ for epoch in range(epochs):
     print(f"epoch {epoch} step {step}  train {move_loss.item():.2f}  val {val_move:.2f} / {val_value:.2f}  acc {acc:.1%}  {time.time() - start:.0f}s")
     if val_move + val_value < best:
         best = val_move + val_value
-        torch.save(model.state_dict(), "model.pt")
+        torch.save(model.state_dict(), "model_one/model.pt")
         
-model.load_state_dict(torch.load("model.pt"))
+model.load_state_dict(torch.load("model_one/model.pt"))
 correct = 0
 with torch.no_grad():
     for i in range(0, len(test_boards), 1024):

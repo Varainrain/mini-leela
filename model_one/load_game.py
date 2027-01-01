@@ -65,7 +65,15 @@ if __name__ == "__main__":
     all_examples = []
     start = time.perf_counter()
     seen = set()
-    for file in ["games_anand.pgn", "games_carlsen.pgn", "games_fischer.pgn", "games_kasparov.pgn", "games_nakamura.pgn"]:
+    pgn_files = [
+        "model_one/grandmaster_games/games_anand.pgn",
+        "model_one/grandmaster_games/games_carlsen.pgn",
+        "model_one/grandmaster_games/games_fischer.pgn",
+        "model_one/grandmaster_games/games_kasparov.pgn",
+        "model_one/grandmaster_games/games_nakamura.pgn",
+    ]
+
+    for file in pgn_files:
         with open (file, encoding="utf-8", errors="replace") as pgn_file:
             for person_game in range (10**10):
 
@@ -89,7 +97,7 @@ if __name__ == "__main__":
 
 
     np.savez_compressed(
-        "examples.npz",
+        "model_one/examples.npz",
         boards = np.array([e[0] for e in all_examples], dtype = np.int8),
         moves = np.array([e[1] for e in all_examples], dtype = np.int16),
         results = np.array([e[2] for e in all_examples], dtype = np.int8)

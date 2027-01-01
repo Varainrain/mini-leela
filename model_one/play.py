@@ -1,10 +1,10 @@
 import chess
 import torch
 from model import MiniLeela
-from load_game import get_board_list
+from model_one.load_game import get_board_list
 
 model = MiniLeela()
-model.load_state_dict(torch.load('model.pt', map_location='cpu'))
+model.load_state_dict(torch.load('model_one/model.pt', map_location='cpu'))
 model.eval()
 
 board = chess.Board()
